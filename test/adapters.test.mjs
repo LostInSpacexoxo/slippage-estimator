@@ -101,3 +101,15 @@ test('missing contract multiplier fails the venue without inventing a base size'
   const { results } = await compareSlippage({ side: 'buy', baseQty: '1', symbol: 'ETH/USD', exchanges: ['gate'], market: 'perp' });
   assert.match(results[0].error, /contract multiplier/);
 });
+
+test('Coinbase Global requests the next supported bucket and walks only the requested depth', async t => {
+  t.mock.method(CbGlobal.prototype, 'getInstruments', async () => [cbInstrument]);
+  const mock = t.mock.method(CbGlobal.prototype, 'getOrderBook', async () => ({
+    bids: [], asks: [[4, 1], [1, 1], [3, 1], [2, 1], [5, 1]]
+  }));
+  const { results: [row] } = await compareSlippage({ side: 'buy', baseQty: '4', symbol: 'BTC/USD',
+    market: 'perp', exchanges: ['coinbase'], depth: 3 });
+  assert.equal(mock.mock.calls[0].arguments[0].depth, 5);
+  assert.equal(row.estimate.filledQuote, '6');
+  assert.equal(row.estimate.unfilledBase, '1');
+});
