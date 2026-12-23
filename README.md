@@ -1,20 +1,16 @@
 # slippage-estimator
 
 ```sh
-npm install github:LostInSpacexoxo/slippage-estimator
+npm install slippage-estimator
 npx slippage-estimator BTC/USD --market spot --side buy --qty 1 --depth 50 --fixture
 ```
 
 Estimate the price of taking liquidity on six spot or linear perpetual markets. The library and CLI walk a snapshot of each venue’s public order book and report how much can fill, the volume-weighted average price (VWAP), the last price reached, and slippage in basis points. Requires Node.js 20 or later. MIT licensed, with zero telemetry and no API keys.
 
-Or clone and build from source:
+To install from GitHub:
 
 ```sh
-git clone https://github.com/LostInSpacexoxo/slippage-estimator.git
-cd slippage-estimator
-npm ci
-npm run build
-node dist/cli.js --help
+npm install github:LostInSpacexoxo/slippage-estimator
 ```
 
 ## Compare books from the CLI
